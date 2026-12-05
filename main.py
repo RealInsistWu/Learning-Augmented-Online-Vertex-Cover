@@ -41,6 +41,7 @@ from matplotlib.offsetbox import (
     VPacker,
 )
 from matplotlib.text import Text
+from matplotlib.transforms import Bbox
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import coo_matrix
 
@@ -821,27 +822,38 @@ def plot_panel(
     format_panel(axis, title, x_limits)
 
 
-def save_figure(figure: plt.Figure, output: Path, stem: str) -> None:
+def save_figure(
+    figure: plt.Figure,
+    output: Path,
+    stem: str,
+    bbox_inches: Optional[Bbox] = None,
+) -> None:
     """Export vector labels and enforce the main-label size at seven inches."""
     figure.canvas.draw()
     renderer = figure.canvas.get_renderer()
     labels = [t for t in figure.findobj(match=Text) if t.get_visible() and t.get_text().strip()]
-    width = figure.get_tightbbox(renderer).width + 2 * float(matplotlib.rcParams["savefig.pad_inches"])
+    width = (
+        bbox_inches.width
+        if bbox_inches is not None
+        else figure.get_tightbbox(renderer).width
+        + 2 * float(matplotlib.rcParams["savefig.pad_inches"])
+    )
     if min(t.get_fontsize() for t in labels) * 7.0 / width < 9.0:
         raise ValueError("Figure labels would be smaller than 9 pt at manuscript width")
-    figure.savefig(output / f"{stem}.png", dpi=500, bbox_inches="tight")
+    export_bbox = "tight" if bbox_inches is None else bbox_inches
+    figure.savefig(output / f"{stem}.png", dpi=500, bbox_inches=export_bbox)
     outlined = []
     for text in labels:
         if not text.get_usetex() and not text.get_path_effects():
             text.set_path_effects([path_effects.Normal()])
             outlined.append(text)
     try:
-        figure.savefig(output / f"{stem}.pdf", bbox_inches="tight")
+        figure.savefig(output / f"{stem}.pdf", bbox_inches=export_bbox)
     finally:
         for text in outlined:
             text.set_path_effects([])
     with matplotlib.rc_context({"svg.fonttype": "path"}):
-        figure.savefig(output / f"{stem}.svg", bbox_inches="tight")
+        figure.savefig(output / f"{stem}.svg", bbox_inches=export_bbox)
 
 
 def legend_line_sample(algorithm: str) -> DrawingArea:
@@ -1056,10 +1068,17 @@ def finish_figure(
             for axis in figure.axes
         ) / len(figure.axes)
         ylabel.set_position((0.025, axes_center))
+    export_bbox = None
     if stem in {"er_bipartite", "er_general", "real_models"}:
         for axis in figure.axes:
             axis.set_title(axis.get_title(), fontsize=31, fontweight="normal", pad=12)
-    save_figure(figure, output, stem)
+        # Keep the export bounds fixed while moving LACR toward the tick labels.
+        figure.canvas.draw()
+        export_bbox = figure.get_tightbbox(figure.canvas.get_renderer()).padded(
+            float(matplotlib.rcParams["savefig.pad_inches"])
+        )
+        ylabel.set_x(0.045)
+    save_figure(figure, output, stem, bbox_inches=export_bbox)
     plt.close(figure)
 
 
