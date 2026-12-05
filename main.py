@@ -1025,6 +1025,7 @@ def finish_figure(
     legend_fontsize: float = 28,
     legend_math_fontsize: float = 28,
     layout_top: float = 0.80,
+    panel_box_aspect: Optional[float] = None,
 ) -> None:
     add_shared_legend(
         figure,
@@ -1046,6 +1047,9 @@ def finish_figure(
     figure.tight_layout(rect=[0.04, 0.04, 0.98, layout_top])
     if len(figure.axes) > 1:
         figure.subplots_adjust(wspace=0.18)
+    if panel_box_aspect is not None:
+        for axis in figure.axes:
+            axis.set_box_aspect(panel_box_aspect)
     if stem in {"er_bipartite", "er_general", "real_models"}:
         axes_center = sum(
             (axis.get_position().y0 + axis.get_position().y1) / 2
@@ -1058,6 +1062,8 @@ def finish_figure(
 
 def plots(summary: pd.DataFrame, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
+    # Use the same panel shape for releases containing only real-graph results.
+    er_general_box_aspect = 0.58
     er_specs = [
         ("group1_er_bipartite", "er_bipartite", "bipartite"),
         ("group2_er_general", "er_general", "general"),
@@ -1103,6 +1109,12 @@ def plots(summary: pd.DataFrame, out: Path) -> None:
             legend_fontsize=28,
             legend_math_fontsize=28,
         )
+        if stem == "er_general":
+            panel = axes[0][0].get_position()
+            er_general_box_aspect = (
+                panel.height * figure.get_figheight()
+                / (panel.width * figure.get_figwidth())
+            )
 
     real_specs = [
         (
@@ -1153,16 +1165,28 @@ def plots(summary: pd.DataFrame, out: Path) -> None:
         )
     real_data = summary[summary["group"].isin(["group3_real_bipartite", "group4_real_general"])]
     if not real_data.empty:
-        figure, axes = plt.subplots(1, 2, figsize=(21.9, 7.2), sharex=True, sharey=False, squeeze=False)
+        figure, axes = plt.subplots(1, 2, figsize=(21.9, 9.0), sharex=True, sharey=False, squeeze=False)
         for axis, group, model, title in [
             (axes[0][0], "group3_real_bipartite", "bipartite", "(a) Bipartite graph model"),
             (axes[0][1], "group4_real_general", "general", "(b) General graph model"),
         ]:
             data = summary[summary["group"] == group]
             plot_panel(axis, data, title, ordered_algorithms(data, model), (0.0, 1.0))
-        finish_figure(figure, out, "real_models", ordered_algorithms(real_data, "bipartite"), "both",
-                      legend_rows=3, legend_anchor_y=1.03, legend_fontsize=28,
-                      legend_math_fontsize=28, layout_top=0.73)
+            axis.set_yticks([0.0, 0.25, 0.5, 0.75])
+        finish_figure(
+            figure,
+            out,
+            "real_models",
+            ordered_algorithms(real_data, "bipartite"),
+            "both",
+            xlabel_anchor_y=-0.02,
+            legend_rows=3,
+            legend_anchor_y=0.95,
+            legend_fontsize=28,
+            legend_math_fontsize=28,
+            layout_top=0.73,
+            panel_box_aspect=er_general_box_aspect,
+        )
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
