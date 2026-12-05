@@ -1046,7 +1046,7 @@ def finish_figure(
     figure.tight_layout(rect=[0.04, 0.04, 0.98, layout_top])
     if len(figure.axes) > 1:
         figure.subplots_adjust(wspace=0.18)
-    if stem == "real_models":
+    if stem in {"er_bipartite", "er_general", "real_models"}:
         axes_center = sum(
             (axis.get_position().y0 + axis.get_position().y1) / 2
             for axis in figure.axes
