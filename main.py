@@ -1056,6 +1056,9 @@ def finish_figure(
             for axis in figure.axes
         ) / len(figure.axes)
         ylabel.set_position((0.025, axes_center))
+    if stem == "real_models":
+        for axis in figure.axes:
+            axis.set_title(axis.get_title(), fontsize=31, fontweight="normal", pad=12)
     save_figure(figure, output, stem)
     plt.close(figure)
 
