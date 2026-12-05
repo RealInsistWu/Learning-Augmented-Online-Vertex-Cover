@@ -1036,7 +1036,7 @@ def finish_figure(
         legend_math_fontsize,
     )
     add_shared_xlabel(figure, xlabel_anchor_y)
-    figure.supylabel(
+    ylabel = figure.supylabel(
         "LACR",
         fontsize=ylabel_fontsize,
         fontweight="normal",
@@ -1046,6 +1046,12 @@ def finish_figure(
     figure.tight_layout(rect=[0.04, 0.04, 0.98, layout_top])
     if len(figure.axes) > 1:
         figure.subplots_adjust(wspace=0.18)
+    if stem == "real_models":
+        axes_center = sum(
+            (axis.get_position().y0 + axis.get_position().y1) / 2
+            for axis in figure.axes
+        ) / len(figure.axes)
+        ylabel.set_position((0.025, axes_center))
     save_figure(figure, output, stem)
     plt.close(figure)
 
