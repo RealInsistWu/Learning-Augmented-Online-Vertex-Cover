@@ -716,30 +716,6 @@ Letting $\epsilon\to 0$ yields $c\ge 1+\lambda$.
 In this section, we conduct numerical experiments on both synthetic and real-world datasets to evaluate the performance of Algorithm~\ref{alg:bi-vc} (LA-B) and Algorithm~\ref{alg:vc} (LA-G).
 The code and experimental data are available through the repository linked above.
 
-\begingroup
-\setlength{\dblfloatsep}{8pt}
-\setlength{\dbltextfloatsep}{8pt}
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/er_bipartite.pdf}
-\caption{LACR of the algorithms on synthetic ER datasets under the bipartite graph model with $p\in\{0.1,0.2,0.5\}$.}
-\label{fig:er_bipartite}
-\end{figure*}
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/er_general.pdf}
-    \caption{LACR of the algorithms on synthetic ER datasets under the general graph model with $p\in\{0.1,0.2,0.5\}$.}
-    \label{fig:er_general}
-\end{figure*}
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.89\textwidth]{figures/real_models.pdf}
-\caption{LACR of the algorithms on the Oregon-1 datasets: (a) bipartite graph model; (b) general graph model.}
-\label{fig:real_bipartite-general}
-\end{figure*}
-
 \paragraph{Computational Settings.}
 The experiments in Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general} were conducted on a machine running Windows 11 with an AMD Ryzen 7 5800H CPU and 16 GB of memory.
 We ran 100 independent random trials for each experimental setting.
@@ -791,9 +767,30 @@ Figures~\ref{fig:pareto15} and~\ref{fig:pareto25} report the corresponding resul
 
 The experiments show that LA-B and LA-G benefit from accurate advice and remain comparable to the advice-free baselines at high replacement rates.
 Across all three weight distributions, LA-B and LA-G achieve lower mean LACR than PDLA at each tested value of $\lambda$ and replacement rate.
-On Oregon-1 with $\lambda=0.5$ and $\eta=0.5$, their geometric-mean competitive ratios are $1.31$ and $1.41$ for $\alpha=1.5$, and $1.28$ and $1.44$ for $\alpha=2.5$, compared with $1.29$ and $1.44$ under uniform weights.
-Primal-Dual can still perform better at high replacement rates.
 
+\begingroup
+\setlength{\dblfloatsep}{8pt}
+\setlength{\dbltextfloatsep}{8pt}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/er_bipartite.pdf}
+\caption{LACR of the algorithms on synthetic ER datasets under the bipartite graph model with $p\in\{0.1,0.2,0.5\}$.}
+\label{fig:er_bipartite}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/er_general.pdf}
+    \caption{LACR of the algorithms on synthetic ER datasets under the general graph model with $p\in\{0.1,0.2,0.5\}$.}
+    \label{fig:er_general}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.89\textwidth]{figures/real_models.pdf}
+\caption{LACR of the algorithms on the Oregon-1 datasets: (a) bipartite graph model; (b) general graph model.}
+\label{fig:real_bipartite-general}
+\end{figure*}
 
 \begin{figure*}[p]
 \centering
@@ -818,6 +815,7 @@ Primal-Dual can still perform better at high replacement rates.
 
 \clearpage
 \endgroup
+\twocolumn
 
 \section{Conclusion}\label{conclusion}
 Motivated by the success of learning-augmented algorithms for the ski rental problem, we study the online vertex cover problem on both bipartite graphs and general graphs. For these two models, we design learning-augmented algorithms that achieve both robustness and consistency.
