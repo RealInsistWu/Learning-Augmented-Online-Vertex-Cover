@@ -777,7 +777,8 @@ The Blind-Following algorithm selects the advised endpoint(s) for each newly rev
 PDLA treats edges as elements and weighted vertices as sets, receiving the full advice-induced cover~(\ref{eq:adv-cover}) in advance.
 We round using $K=\lceil4\ln(\max\{2,|E|\})\rceil$ independent uniform thresholds per vertex and select the cheaper endpoint of any uncovered edge.
 }
-For the bipartite graph model, we further include the \textit{GreedyAllocation} algorithm of Wang and Wong~\shortcite{wang2015two} as an additional baseline; it achieves the optimal competitive ratio of $e/(e-1)$.
+For the bipartite graph model, we further include the \textit{GreedyAllocation} algorithm of Wang and Wong~\shortcite{wang2015two} as an additional baseline.
+It achieves the optimal competitive ratio of $e/(e-1)$.
 Note that GreedyAllocation and the Primal-Dual algorithm do not rely on any predictions, and hence their performance remains unchanged for any replacement rate.
 In addition, we consider three values of $\lambda$, namely $0.25$, $0.5$, and $0.75$, to investigate the impact of $\lambda$ on algorithmic performance.
 
