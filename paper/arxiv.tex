@@ -751,7 +751,6 @@ The online vertices then arrive in a uniformly random order.
 Vertex weights are sampled independently from the uniform distribution on $[0,1]$ or Pareto distributions with shape $\alpha\in\{1.5,2.5\}$ and scale $s_\alpha=(\alpha-1)/(2\alpha)$.
 We obtain Pareto weights by $w=s_\alpha(1-z)^{-1/\alpha}$ from the original uniform weight $z$, without truncation.
 All three distributions have mean $1/2$.
-Graphs, partitions, arrival orders, advice flips, and algorithm random seeds are shared across weight distributions.
 For the synthetic datasets, we construct Erdős-Rényi (ER) graphs as follows.
 Given the number of vertices $n=1000$ and the edge probability $p \in \{0.1,0.2,0.5\}$, the ER graph contains $500$ offline vertices and $500$ online vertices.
 In the bipartite graph model, each online-offline vertex pair is connected independently with probability $p$.
