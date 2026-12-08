@@ -716,21 +716,24 @@ Letting $\epsilon\to 0$ yields $c\ge 1+\lambda$.
 In this section, we conduct numerical experiments on both synthetic and real-world datasets to evaluate the performance of Algorithm~\ref{alg:bi-vc} (LA-B) and Algorithm~\ref{alg:vc} (LA-G).
 The code and experimental data are available through the repository linked above.
 
-\begin{figure*}[p]
+\begingroup
+\setlength{\dblfloatsep}{8pt}
+\setlength{\dbltextfloatsep}{8pt}
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/er_bipartite.pdf}
 \caption{LACR of the algorithms on synthetic ER datasets under the bipartite graph model with $p\in\{0.1,0.2,0.5\}$.}
 \label{fig:er_bipartite}
 \end{figure*}
 
-\begin{figure*}[p]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/er_general.pdf}
     \caption{LACR of the algorithms on synthetic ER datasets under the general graph model with $p\in\{0.1,0.2,0.5\}$.}
     \label{fig:er_general}
 \end{figure*}
 
-\begin{figure*}[p]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=0.89\textwidth]{figures/real_models.pdf}
 \caption{LACR of the algorithms on the Oregon-1 datasets: (a) bipartite graph model; (b) general graph model.}
@@ -745,7 +748,10 @@ We ran 100 independent random trials for each experimental setting.
 We evaluate the proposed algorithms on four groups of experiments, covering synthetic and real-world datasets under both bipartite and general-graph models.
 For each graph, we randomly designate half of the vertices as offline vertices and the remaining half as online vertices.
 The online vertices then arrive in a uniformly random order.
-In the uniform-weight experiments, the weight of each vertex is sampled independently from the uniform distribution on $[0,1]$.
+Vertex weights are sampled independently from the uniform distribution on $[0,1]$ or Pareto distributions with shape $\alpha\in\{1.5,2.5\}$ and scale $s_\alpha=(\alpha-1)/(2\alpha)$.
+We obtain Pareto weights by $w=s_\alpha(1-z)^{-1/\alpha}$ from the original uniform weight $z$, without truncation.
+All three distributions have mean $1/2$.
+Graphs, partitions, arrival orders, advice flips, and algorithm random seeds are shared across weight distributions.
 For the synthetic datasets, we construct Erdős-Rényi (ER) graphs as follows.
 Given the number of vertices $n=1000$ and the edge probability $p \in \{0.1,0.2,0.5\}$, the ER graph contains $500$ offline vertices and $500$ online vertices.
 In the bipartite graph model, each online-offline vertex pair is connected independently with probability $p$.
@@ -760,7 +766,8 @@ We generate the advice as follows.
 For each graph, we first compute an exact offline vertex cover $x$.
 In the bipartite graph model, this optimum is obtained by the standard minimum-cut reduction for weighted bipartite vertex cover.
 In the general graph model, it is obtained by solving the 0-1 vertex-cover integer program using scipy.optimize.milp of Python 3.9, backed by the HiGHS optimizer.
-\textcolor{black}{For Figures~\ref{fig:er_general} and~\ref{fig:real_bipartite-general}, we impose no time limit and set the relative MIP gap tolerance to zero, accepting only feasible covers reported as optimal with a relative gap at most $10^{-10}$.}\ 
+\textcolor{black}{We set the relative MIP gap tolerance to zero, accepting only feasible covers reported as optimal with a relative gap at most $10^{-10}$.}
+We impose no time limit for Figures~\ref{fig:er_general} and~\ref{fig:real_bipartite-general}, and a 600-second safety limit per instance for Figures~\ref{fig:pareto15} and~\ref{fig:pareto25}.
 When an online vertex $v\in V$ arrives, we set $a_v$ to the flipped value of $x_v$, namely $a_v=1-x_v$, with probability $\eta$ as the replacement rate.
 Otherwise, we set $a_v=x_v$.
 The same generation procedure has also been used in~\cite{grigorescu2022learning}.
@@ -779,46 +786,39 @@ In addition, we consider three values of $\lambda$, namely $0.25$, $0.5$, and $0
 \paragraph{Results.}
 The logarithmic average competitive ratio (LACR) is defined as the average, over all trials, of the base-10 logarithm of the online algorithm’s total cost divided by the optimal offline cost.
 We average over 100 trials per synthetic setting and pool 100 trials for each of the nine Oregon-1 snapshots, with the shaded regions showing 1 standard deviation.
-Figures~\ref{fig:er_bipartite} and~\ref{fig:er_general} report the LACR of the algorithms on synthetic ER graphs under the bipartite and general graph models respectively, for $p\in\{0.1,0.2,0.5\}$.
+Figures~\ref{fig:er_bipartite} and~\ref{fig:er_general} report the LACR of the algorithms with uniform weights on synthetic ER graphs under the bipartite and general graph models respectively, for $p\in\{0.1,0.2,0.5\}$.
 Figure~\ref{fig:real_bipartite-general} reports the corresponding results on the real-world graphs.
+Figures~\ref{fig:pareto15} and~\ref{fig:pareto25} report the corresponding results for Pareto weights with $\alpha=1.5$ and $2.5$, respectively.
 
 The uniform-weight experiments show that LA-B and LA-G benefit from accurate advice and remain comparable to the advice-free baselines at high replacement rates.
-For each fixed value of $\lambda$ and each replacement rate, our algorithms also outperform \textcolor{black}{the PDLA baseline}.
+Across all three weight distributions, LA-B and LA-G achieve lower mean LACR than PDLA at each tested value of $\lambda$ and replacement rate.
+On Oregon-1 with $\lambda=0.5$ and $\eta=0.5$, their geometric-mean competitive ratios are $1.31$ and $1.41$ for $\alpha=1.5$, and $1.28$ and $1.44$ for $\alpha=2.5$, compared with $1.29$ and $1.44$ under uniform weights.
+Primal-Dual can still perform better at high replacement rates.
 
-\onecolumn
-\paragraph{Heavy-Tailed Vertex Weights.}
-We repeat Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general} with weights $w=s_\alpha(1-z)^{-1/\alpha}$, where $z$ is the original uniform weight, $\alpha\in\{1.5,2.5\}$, and $s_\alpha=(\alpha-1)/(2\alpha)$.
-Both Pareto distributions have mean $1/2$ and are not truncated.
-The graphs, partitions, arrival orders, advice-flip masks, algorithms, tradeoff parameters, and replacement rates are unchanged.
-We run 100 trials per synthetic setting and per Oregon-1 snapshot, pooling 900 observations per real-data point.
-All offline optima are certified; HiGHS uses a zero relative-gap tolerance and a 600-second safety limit.
 
-\noindent\begin{minipage}{\textwidth}
+\begin{figure*}[p]
 \centering
 \includegraphics[width=\textwidth]{figures/pareto15_er_bipartite.pdf}\par
 \includegraphics[width=\textwidth]{figures/pareto15_er_general.pdf}\par
 \includegraphics[width=0.89\textwidth]{figures/pareto15_real_models.pdf}\par
 \captionsetup{hypcap=false,skip=3pt}
-\captionof{figure}{Pareto weights with $\alpha=1.5$. From top to bottom: synthetic bipartite graphs, synthetic general graphs, and Oregon-1 graphs. The layouts and plotting conventions follow Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general}, respectively.}
+\caption{Pareto weights with $\alpha=1.5$. From top to bottom: synthetic bipartite graphs, synthetic general graphs, and Oregon-1 graphs. The layouts and plotting conventions follow Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general}, respectively.}
 \label{fig:pareto15}
-\end{minipage}
+\end{figure*}
 
-\newpage
-Figures~\ref{fig:pareto15} and~\ref{fig:pareto25} show that LA-B and LA-G achieve lower mean LACR than PDLA at each tested value of $\lambda$ and replacement rate under both Pareto distributions.
-On Oregon-1 with $\lambda=0.5$ and $\eta=0.5$, their geometric-mean competitive ratios are $1.31$ and $1.41$ for $\alpha=1.5$, and $1.28$ and $1.44$ for $\alpha=2.5$, compared with $1.29$ and $1.44$ under uniform weights.
-Primal-Dual can still perform better at high replacement rates.
 
-\noindent\begin{minipage}{\textwidth}
+\begin{figure*}[p]
 \centering
 \includegraphics[width=\textwidth]{figures/pareto25_er_bipartite.pdf}\par
 \includegraphics[width=\textwidth]{figures/pareto25_er_general.pdf}\par
 \includegraphics[width=0.89\textwidth]{figures/pareto25_real_models.pdf}\par
 \captionsetup{hypcap=false,skip=3pt}
-\captionof{figure}{Pareto weights with $\alpha=2.5$. From top to bottom: synthetic bipartite graphs, synthetic general graphs, and Oregon-1 graphs. The layouts and plotting conventions follow Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general}, respectively.}
+\caption{Pareto weights with $\alpha=2.5$. From top to bottom: synthetic bipartite graphs, synthetic general graphs, and Oregon-1 graphs. The layouts and plotting conventions follow Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general}, respectively.}
 \label{fig:pareto25}
-\end{minipage}
+\end{figure*}
 
-\twocolumn
+\clearpage
+\endgroup
 
 \section{Conclusion}\label{conclusion}
 Motivated by the success of learning-augmented algorithms for the ski rental problem, we study the online vertex cover problem on both bipartite graphs and general graphs. For these two models, we design learning-augmented algorithms that achieve both robustness and consistency.
