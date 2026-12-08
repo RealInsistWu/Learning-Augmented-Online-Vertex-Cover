@@ -714,24 +714,24 @@ Letting $\epsilon\to 0$ yields $c\ge 1+\lambda$.
 \section{Experiments}\label{experiment}
 
 In this section, we conduct numerical experiments on both synthetic and real-world datasets to evaluate the performance of Algorithm~\ref{alg:bi-vc} (LA-B) and Algorithm~\ref{alg:vc} (LA-G).
-\textcolor{black}{Additional experiments with heavy-tailed vertex weights are reported in Appendix~\ref{sec:heavy-tail}.}\ 
+\textcolor{black}{Additional experiments with heavy-tailed vertex weights are reported below.}\ 
 The code and experimental data are available through the repository linked above.
 
-\begin{figure*}[t]
+\begin{figure*}[p]
 \centering
 \includegraphics[width=\textwidth]{figures/er_bipartite.pdf}
 \caption{LACR of the algorithms on synthetic ER datasets under the bipartite graph model with $p\in\{0.1,0.2,0.5\}$.}
 \label{fig:er_bipartite}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[p]
 \centering
 \includegraphics[width=\textwidth]{figures/er_general.pdf}
     \caption{LACR of the algorithms on synthetic ER datasets under the general graph model with $p\in\{0.1,0.2,0.5\}$.}
     \label{fig:er_general}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[p]
 \centering
 \includegraphics[width=0.89\textwidth]{figures/real_models.pdf}
 \caption{LACR of the algorithms on the Oregon-1 datasets: (a) bipartite graph model; (b) general graph model.}
@@ -746,7 +746,7 @@ We ran 100 independent random trials for each experimental setting.
 We evaluate the proposed algorithms on four groups of experiments, covering synthetic and real-world datasets under both bipartite and general-graph models.
 For each graph, we randomly designate half of the vertices as offline vertices and the remaining half as online vertices.
 The online vertices then arrive in a uniformly random order.
-The weight of each vertex is sampled independently from the uniform distribution on $[0,1]$.
+In the uniform-weight experiments, the weight of each vertex is sampled independently from the uniform distribution on $[0,1]$.
 For the synthetic datasets, we construct Erdős-Rényi (ER) graphs as follows.
 Given the number of vertices $n=1000$ and the edge probability $p \in \{0.1,0.2,0.5\}$, the ER graph contains $500$ offline vertices and $500$ online vertices.
 In the bipartite graph model, each online-offline vertex pair is connected independently with probability $p$.
@@ -786,23 +786,8 @@ Figure~\ref{fig:real_bipartite-general} reports the corresponding results on the
 The uniform-weight experiments show that LA-B and LA-G benefit from accurate advice and remain comparable to the advice-free baselines at high replacement rates.
 For each fixed value of $\lambda$ and each replacement rate, our algorithms also outperform \textcolor{black}{the PDLA baseline}.
 
-\section{Conclusion}\label{conclusion}
-Motivated by the success of learning-augmented algorithms for the ski rental problem, we study the online vertex cover problem on both bipartite graphs and general graphs. For these two models, we design learning-augmented algorithms that achieve both robustness and consistency.
-Furthermore, we investigate the robustness-consistency tradeoffs of learning-augmented algorithms for online bipartite vertex cover and online vertex cover in general graphs.
-
-Future research directions include designing learning-augmented randomized algorithms with improved robustness and consistency.
-Moreover, extending the proposed model to nonlinear objective functions, such as submodular functions, is also worth further investigation.
-In addition, designing learning-augmented algorithms that can adaptively select the parameter $\lambda$ to improve performance is also an important direction for future work.
-
-\section*{Acknowledgments}
-This work was supported by the Natural Science Foundation of China under Grant 62502192 and Grant 92682123.
-
-\bibliography{aaai2027}
-
 \onecolumn
-\appendix
-\setcounter{secnumdepth}{1}
-\section{Experiments with Heavy-Tailed Vertex Weights}\label{sec:heavy-tail}
+\paragraph{Heavy-Tailed Vertex Weights.}
 We repeat Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general} with weights $w=s_\alpha(1-z)^{-1/\alpha}$, where $z$ is the original uniform weight, $\alpha\in\{1.5,2.5\}$, and $s_\alpha=(\alpha-1)/(2\alpha)$.
 Both Pareto distributions have mean $1/2$ and are not truncated.
 The graphs, partitions, arrival orders, advice-flip masks, algorithms, tradeoff parameters, and replacement rates are unchanged.
@@ -833,5 +818,20 @@ Primal-Dual can still perform better at high replacement rates.
 \captionof{figure}{Pareto weights with $\alpha=2.5$. From top to bottom: synthetic bipartite graphs, synthetic general graphs, and Oregon-1 graphs. The layouts and plotting conventions follow Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general}, respectively.}
 \label{fig:pareto25}
 \end{minipage}
+
+\twocolumn
+
+\section{Conclusion}\label{conclusion}
+Motivated by the success of learning-augmented algorithms for the ski rental problem, we study the online vertex cover problem on both bipartite graphs and general graphs. For these two models, we design learning-augmented algorithms that achieve both robustness and consistency.
+Furthermore, we investigate the robustness-consistency tradeoffs of learning-augmented algorithms for online bipartite vertex cover and online vertex cover in general graphs.
+
+Future research directions include designing learning-augmented randomized algorithms with improved robustness and consistency.
+Moreover, extending the proposed model to nonlinear objective functions, such as submodular functions, is also worth further investigation.
+In addition, designing learning-augmented algorithms that can adaptively select the parameter $\lambda$ to improve performance is also an important direction for future work.
+
+\section*{Acknowledgments}
+This work was supported by the Natural Science Foundation of China under Grant 62502192 and Grant 92682123.
+
+\bibliography{aaai2027}
 
 \end{document}
