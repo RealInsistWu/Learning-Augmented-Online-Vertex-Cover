@@ -1,0 +1,164 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Antoniadis et~al.(2020)Antoniadis, Gouleakis, Kleer, and Kolev}]{antoniadis2020secretary}
+Antoniadis, A.; Gouleakis, T.; Kleer, P.; and Kolev, P. 2020.
+\newblock Secretary and online matching problems with machine learned advice.
+\newblock In \emph{Proc. NeurIPS}, 7933--7944.
+
+\bibitem[{Bamas, Maggiori, and Svensson(2020)}]{bamas2020primal}
+Bamas, E.; Maggiori, A.; and Svensson, O. 2020.
+\newblock The primal-dual method for learning augmented algorithms.
+\newblock In \emph{Proc. NeurIPS}, 20083--20094.
+
+\bibitem[{Berg et~al.(2026)Berg, Boyar, Favrholdt, and Larsen}]{berg2026complexity}
+Berg, M.; Boyar, J.; Favrholdt, L.~M.; and Larsen, K.~S. 2026.
+\newblock Complexity classes for online problems with and without predictions.
+\newblock \emph{Theory of Computing Systems}, 70(3): 45.
+
+\bibitem[{Birmel{\'e}, Delbot, and Laforest(2009)}]{birmele2009mean}
+Birmel{\'e}, E.; Delbot, F.; and Laforest, C. 2009.
+\newblock Mean analysis of an online algorithm for the vertex cover problem.
+\newblock \emph{Information Processing Letters}, 109(9): 436--439.
+
+\bibitem[{Boyar et~al.(2022)Boyar, Favrholdt, Kotrb{\v{c}}{\'\i}k, and Larsen}]{boyar2022relaxing}
+Boyar, J.; Favrholdt, L.~M.; Kotrb{\v{c}}{\'\i}k, M.; and Larsen, K.~S. 2022.
+\newblock Relaxing the irrevocability requirement for online graph algorithms.
+\newblock \emph{Algorithmica}, 84(7): 1916--1951.
+
+\bibitem[{Buchbinder and Naor(2009)}]{buchbinder2009online}
+Buchbinder, N.; and Naor, J. 2009.
+\newblock Online primal-dual algorithms for covering and packing.
+\newblock \emph{Mathematics of Operations Research}, 34(2): 270--286.
+
+\bibitem[{Burathep, Erlebach, and Moses~Jr(2026)}]{burathep2026learning}
+Burathep, K.; Erlebach, T.; and Moses~Jr, W.~K. 2026.
+\newblock Learning-augmented online bipartite matching in the random arrival order model.
+\newblock In \emph{Proc. SOFSEM}, 361--375.
+
+\bibitem[{Choo, Jin, and Shin(2025)}]{choo2026learning}
+Choo, X.~D.; Jin, B.; and Shin, Y. 2025.
+\newblock Learning-augmented online bipartite fractional matching.
+\newblock In \emph{Proc. NeurIPS}, 7671--7686.
+
+\bibitem[{Demange and Paschos(2005)}]{demange2005line}
+Demange, M.; and Paschos, V.~T. 2005.
+\newblock On-line vertex-covering.
+\newblock \emph{Theoretical Computer Science}, 332(1-3): 83--108.
+
+\bibitem[{Epstein, Levin, and Woeginger(2016)}]{epstein2016vertex}
+Epstein, L.; Levin, A.; and Woeginger, G.~J. 2016.
+\newblock Vertex cover meets scheduling.
+\newblock \emph{Algorithmica}, 74(3): 1148--1173.
+
+\bibitem[{Gollapudi and Panigrahi(2019)}]{gollapudi2019online}
+Gollapudi, S.; and Panigrahi, D. 2019.
+\newblock Online algorithms for rent-or-buy with expert advice.
+\newblock In \emph{Proc. ICML}, 2319--2327.
+
+\bibitem[{Grigorescu et~al.(2022)Grigorescu, Lin, Silwal, Song, and Zhou}]{grigorescu2022learning}
+Grigorescu, E.; Lin, Y.-S.; Silwal, S.; Song, M.; and Zhou, S. 2022.
+\newblock Learning-augmented algorithms for online linear and semidefinite programming.
+\newblock In \emph{Proc. NeurIPS}, 38643--38654.
+
+\bibitem[{Grigorescu, Lin, and Song(2025)}]{grigorescu25a}
+Grigorescu, E.; Lin, Y.-S.; and Song, M. 2025.
+\newblock Learning-augmented algorithms for online concave packing and convex covering problems.
+\newblock In \emph{Proc. AISTATS}, 1072--1080.
+
+\bibitem[{Gusev(2020)}]{gusev2020vertex}
+Gusev, V.~V. 2020.
+\newblock The vertex cover game: Application to transport networks.
+\newblock \emph{Omega}, 97: 102102.
+
+\bibitem[{Jabal~Ameli, Sanita, and Venzin(2025)}]{jabal2025learning}
+Jabal~Ameli, A.; Sanita, L.; and Venzin, M. 2025.
+\newblock Learning-Augmented Online Covering Problems.
+\newblock arXiv:2507.06032.
+
+\bibitem[{Karlin et~al.(1994)Karlin, Manasse, McGeoch, and Owicki}]{karlin1994competitive}
+Karlin, A.~R.; Manasse, M.~S.; McGeoch, L.~A.; and Owicki, S. 1994.
+\newblock Competitive randomized algorithms for nonuniform problems.
+\newblock \emph{Algorithmica}, 11(6): 542--571.
+
+\bibitem[{Leskovec, Kleinberg, and Faloutsos(2005)}]{leskovec2005graphs}
+Leskovec, J.; Kleinberg, J.; and Faloutsos, C. 2005.
+\newblock Graphs over time: densification laws, shrinking diameters and possible explanations.
+\newblock In \emph{Proc. SIGKDD}, 177--187.
+
+\bibitem[{Leskovec and Sosi{\v{c}}(2016)}]{leskovec2016snap}
+Leskovec, J.; and Sosi{\v{c}}, R. 2016.
+\newblock Snap: A general-purpose network analysis and graph-mining library.
+\newblock \emph{ACM Transactions on Intelligent Systems and Technology}, 8(1): 1--20.
+
+\bibitem[{Lykouris and Vassilvitskii(2021)}]{lykouris2021competitive}
+Lykouris, T.; and Vassilvitskii, S. 2021.
+\newblock Competitive caching with machine learned advice.
+\newblock \emph{Journal of the ACM}, 68(4): 1--25.
+
+\bibitem[{Mitzenmacher and Vassilvitskii(2022)}]{mitzenmacher2022algorithms}
+Mitzenmacher, M.; and Vassilvitskii, S. 2022.
+\newblock Algorithms with predictions.
+\newblock \emph{Communications of the ACM}, 65(7): 33--35.
+
+\bibitem[{Nguyen(2026)}]{nguyen2026online}
+Nguyen, K.-T. 2026.
+\newblock Online covering with multiple experts.
+\newblock In \emph{Proc. ALT}, 1--36.
+
+\bibitem[{Pachpatte(1973)}]{pachpatte1973discrete}
+Pachpatte, B. 1973.
+\newblock On the discrete generalizations of Gronwall’s inequality.
+\newblock \emph{J. Indian Math. Soc}, 37: 147--156.
+
+\bibitem[{Purohit, Svitkina, and Kumar(2018)}]{purohit2018improving}
+Purohit, M.; Svitkina, Z.; and Kumar, R. 2018.
+\newblock Improving online algorithms via {ML} predictions.
+\newblock In \emph{Proc. NeurIPS}, 9684--9693.
+
+\bibitem[{Shin et~al.(2023)Shin, Lee, Lee, and An}]{shin2023improved}
+Shin, Y.; Lee, C.; Lee, G.; and An, H.-C. 2023.
+\newblock Improved learning-augmented algorithms for the multi-option ski rental problem via best-possible competitive analysis.
+\newblock In \emph{Proc. ICML}, 31539--31561.
+
+\bibitem[{Spaeh and Ene(2023)}]{spaeh2023online}
+Spaeh, F.; and Ene, A. 2023.
+\newblock Online ad allocation with predictions.
+\newblock In \emph{Proc. NeurIPS}, 17265--17295.
+
+\bibitem[{Wang, Li, and Wang(2020)}]{wang2020online}
+Wang, S.; Li, J.; and Wang, S. 2020.
+\newblock Online algorithms for multi-shop ski rental with machine learned advice.
+\newblock In \emph{Proc. NeurIPS}, 8150--8160.
+
+\bibitem[{Wang and Wong(2015)}]{wang2015two}
+Wang, Y.; and Wong, S. C.-w. 2015.
+\newblock Two-sided online bipartite matching and vertex cover: Beating the greedy algorithm.
+\newblock In \emph{Proc. ICALP}, 1070--1081.
+
+\bibitem[{Wang and Wong(2016)}]{wang2016matroid}
+Wang, Y.; and Wong, S. C.-w. 2016.
+\newblock Matroid online bipartite matching and vertex cover.
+\newblock In \emph{Proc. EC}, 437--454.
+
+\bibitem[{Wei and Zhang(2020)}]{wei2020optimal}
+Wei, A.; and Zhang, F. 2020.
+\newblock Optimal robustness-consistency trade-offs for learning-augmented online algorithms.
+\newblock In \emph{Proc. NeurIPS}, 8042--8053.
+
+\bibitem[{Yigit, Akram, and Dagdeviren(2021)}]{yigit2021breadth}
+Yigit, Y.; Akram, V.~K.; and Dagdeviren, O. 2021.
+\newblock Breadth-first search tree integrated vertex cover algorithms for link monitoring and routing in wireless sensor networks.
+\newblock \emph{Computer Networks}, 194: 108144.
+
+\bibitem[{Zhang et~al.(2024)Zhang, Liu, Choi, and Ji}]{zhang2024learning}
+Zhang, K.; Liu, Z.; Choi, N.; and Ji, B. 2024.
+\newblock Learning-augmented online algorithm for two-level ski-rental problem.
+\newblock In \emph{Proc. AAAI}, 20293--20300.
+
+\bibitem[{Zhang et~al.(2020)Zhang, Zhang, Shi, and Li}]{zhang2020algorithm}
+Zhang, Y.; Zhang, Z.; Shi, Y.; and Li, X. 2020.
+\newblock Algorithm for online 3-path vertex cover.
+\newblock \emph{Theory of Computing Systems}, 64(2): 327--338.
+
+\end{thebibliography}

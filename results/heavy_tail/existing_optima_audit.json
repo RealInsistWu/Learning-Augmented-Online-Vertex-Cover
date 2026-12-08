@@ -1,0 +1,7 @@
+{
+  "checked": 1200,
+  "mismatches": [],
+  "elapsed_seconds": 817.217173042,
+  "criterion": "Exact integer-capacity minimum cut; original graph and seed reconstructed",
+  "original_raw_csv_sha256": "737286d39d6d4ba7255b73786236494600c78185d395c7f37aa1f87deb2b1f3f"
+}

@@ -8,3 +8,9 @@ venv/
 .env
 .env.*
 results/*/
+!results/heavy_tail/
+results/heavy_tail/cache/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg

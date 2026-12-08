@@ -1,0 +1,13 @@
+{
+  "source_csv_sha256": "60893e1ecb45abbfbe53d778a5beeb360f99309cd775ef0a0e3f1bf5dafaf842",
+  "plot_code_sha256": "c3ae3921af5ac22769c632538c5d410d8368dd17fcff8e68c14b98b120c841cd",
+  "configuration_sha256": "d4c76f9d2226bcaa0dd8e2eab508e0bcf3ece684eb0c675966b914d700cfa4bd",
+  "statistic": "Mean log10(ALG/OPT)",
+  "uncertainty": "One sample standard deviation",
+  "trial_count": 100,
+  "figure_inches": [
+    7,
+    4.4
+  ],
+  "note": "Bands are untruncated standard-deviation summaries, not confidence intervals."
+}

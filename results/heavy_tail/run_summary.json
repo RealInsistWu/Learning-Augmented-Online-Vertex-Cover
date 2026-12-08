@@ -1,0 +1,11 @@
+{
+  "instances": 600,
+  "raw_rows": 35700,
+  "elapsed_seconds": 5.168033959000001,
+  "all_optima_certified": true,
+  "instances_discarded": 0,
+  "config_sha256": "d4c76f9d2226bcaa0dd8e2eab508e0bcf3ece684eb0c675966b914d700cfa4bd",
+  "cached_instances_reused_in_final_invocation": 593,
+  "new_instances_solved_in_final_invocation": 7,
+  "timing_note": "elapsed_seconds measures the final resumed invocation, not the earlier work that produced 593 retained certified instances; see configuration_amendment.json."
+}

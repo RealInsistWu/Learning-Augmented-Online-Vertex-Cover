@@ -1,0 +1,34 @@
+{
+  "n": 500,
+  "p": 0.1,
+  "trials": 100,
+  "models": [
+    "bipartite",
+    "general"
+  ],
+  "replacement_rates": [
+    0.0,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "lambdas": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "seed": 42,
+  "mip_time_limit": 60.0,
+  "distributions": [
+    "uniform",
+    "pareto_1.5",
+    "pareto_2.5"
+  ],
+  "baseline_main_sha256": "fb5c204f0972e95659b62bf75ab297774aeb3d9dd65673e1c09400e4d19483b3",
+  "experiment_code_sha256": "8e789ebcb7c402f5f584b4aff50e1c2b2ec25dc7e7f8b4215f05e15358774853",
+  "protocol": "paired-weights-v1",
+  "config_sha256": "9655ba7028b0b4c2404dea01bd22d9d3160d22c03a7f7a7112e4ac6eb2df6d3b"
+}

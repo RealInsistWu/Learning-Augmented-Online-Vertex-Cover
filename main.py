@@ -221,13 +221,20 @@ def opt_bipartite(inst: Instance) -> Tuple[float, np.ndarray]:
     if not inst.edges:
         return 0.0, np.zeros(inst.n, dtype=np.int8)
     Uset, Vset = set(inst.U), set(inst.V)
-    cap_inf = float(inst.w.sum() + 1.0)
+    # Binary floating-point capacities can leave tiny residual arcs and make
+    # NetworkX's minimum-cut partition disagree with the maximum-flow value.
+    # Every finite float is an exact binary rational: a common denominator
+    # gives integer capacities without rounding or changing the optimum.
+    ratios = [float(weight).as_integer_ratio() for weight in inst.w]
+    denominator = max(den for _, den in ratios)
+    capacities = [num * (denominator // den) for num, den in ratios]
+    cap_inf = sum(capacities) + 1
     G = nx.DiGraph()
     s, t = "s", "t"
     for u in inst.U:
-        G.add_edge(s, u, capacity=float(inst.w[u]))
+        G.add_edge(s, u, capacity=capacities[u])
     for v in inst.V:
-        G.add_edge(v, t, capacity=float(inst.w[v]))
+        G.add_edge(v, t, capacity=capacities[v])
     for a, b in inst.edges:
         if a in Uset and b in Vset:
             G.add_edge(a, b, capacity=cap_inf)
@@ -236,13 +243,17 @@ def opt_bipartite(inst: Instance) -> Tuple[float, np.ndarray]:
         else:
             raise ValueError("bipartite optimum received a non-U-V edge")
 
-    _, (S, _) = nx.minimum_cut(G, s, t, capacity="capacity", flow_func=nx.algorithms.flow.preflow_push)
+    cut_value, (S, _) = nx.minimum_cut(G, s, t, capacity="capacity", flow_func=nx.algorithms.flow.preflow_push)
     S = set(S)
     x = np.zeros(inst.n, dtype=np.int8)
     for u in inst.U:
         x[u] = int(u not in S)
     for v in inst.V:
         x[v] = int(v in S)
+    if sum(capacities[z] for z in range(inst.n) if x[z]) != cut_value:
+        raise RuntimeError("Minimum-cut partition does not certify its objective")
+    if any(x[u] + x[v] < 1 for u, v in inst.edges):
+        raise RuntimeError("Minimum-cut returned an infeasible cover")
     return cover_cost(inst.w, x), x
 
 
