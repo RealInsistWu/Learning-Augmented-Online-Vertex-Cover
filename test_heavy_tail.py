@@ -43,7 +43,7 @@ class HeavyTailExperimentTests(unittest.TestCase):
             exact = min(sum(inst.w[z] for z, selected in enumerate(bits) if selected)
                         for bits in itertools.product((0, 1), repeat=inst.n)
                         if all(bits[u] or bits[v] for u, v in inst.edges))
-            cost, cover, certificate = experiment.certified_optimum(inst, 'general', 5)
+            cost, cover, certificate = experiment.certified_optimum(inst, 'general')
             self.assertAlmostEqual(cost, exact, places=9)
             self.assertEqual(certificate['status'], 0)
             self.assertLessEqual(certificate['relative_gap'], 1e-10)

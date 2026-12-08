@@ -194,7 +194,8 @@ def main(argv=None):
     parser.add_argument('--data-dir', type=Path, default=Path('data/oregon1'))
     parser.add_argument('--source-csv', type=Path, default=Path('results/raw_results.csv'))
     parser.add_argument('--out-dir', type=Path, default=Path('results/heavy_tail_parallel'))
-    parser.add_argument('--mip-time-limit', type=float, default=600)
+    parser.add_argument('--mip-time-limit', type=float, default=None,
+                        help='optional per-solve limit in seconds; default: no limit')
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--max-seconds', type=float, default=10800)
     parser.add_argument('--pid-log', type=Path)

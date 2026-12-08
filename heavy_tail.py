@@ -63,7 +63,7 @@ def paired_instance(model: str, n_each: int, p: float, trial: int, seed: int,
 
 
 def certified_optimum(inst: baseline.Instance, model: str,
-                      time_limit: float) -> tuple:
+                      time_limit: Optional[float] = None) -> tuple:
     start = time.monotonic()
     if model == 'bipartite':
         cost, cover = baseline.opt_bipartite(inst)
@@ -79,6 +79,9 @@ def certified_optimum(inst: baseline.Instance, model: str,
             row = np.repeat(np.arange(m), 2)
             col = np.fromiter((z for edge in inst.edges for z in edge), dtype=int, count=2*m)
             matrix = coo_matrix((np.ones(2*m), (row, col)), shape=(m, inst.n)).tocsr()
+            options = {'mip_rel_gap': 0.0, 'threads': 1}
+            if time_limit is not None:
+                options['time_limit'] = time_limit
             with warnings.catch_warnings():
                 # SciPy forwards this backend option to HiGHS. One solver
                 # thread per process prevents oversubscription in paired runs.
@@ -86,8 +89,7 @@ def certified_optimum(inst: baseline.Instance, model: str,
                 solution = milp(c=inst.w.astype(float), integrality=np.ones(inst.n),
                                 bounds=Bounds(np.zeros(inst.n), np.ones(inst.n)),
                                 constraints=LinearConstraint(matrix, np.ones(m), np.full(m, np.inf)),
-                                options={'mip_rel_gap': 0.0, 'time_limit': time_limit,
-                                         'threads': 1})
+                                options=options)
             gap = getattr(solution, 'mip_gap', None)
             if not solution.success or solution.x is None or gap is None or gap > 1e-10:
                 raise RuntimeError('Offline optimum not certified; no instance is discarded: '
@@ -107,7 +109,7 @@ def certified_optimum(inst: baseline.Instance, model: str,
 
 def run_instance(inst: baseline.Instance, model: str, distribution: str, trial: int,
                  seed: int, rates: Sequence[float], lambdas: Sequence[float],
-                 time_limit: float) -> dict:
+                 time_limit: Optional[float]) -> dict:
     optimum, optimal_cover, certificate = certified_optimum(inst, model, time_limit)
     bases = [('Primal-Dual', baseline.primal_dual(inst))]
     if model == 'bipartite':
@@ -181,7 +183,8 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument('--replacement-rates', type=baseline.floats, default=baseline.floats('0,.05,.1,.25,.5,.75,1'))
     parser.add_argument('--lambdas', type=baseline.floats, default=baseline.floats('.25,.5,.75'))
     parser.add_argument('--seed', type=int, default=42)
-    parser.add_argument('--mip-time-limit', type=float, default=60)
+    parser.add_argument('--mip-time-limit', type=float, default=None,
+                        help='optional per-solve limit in seconds; default: no limit')
     parser.add_argument('--max-seconds', type=float, default=7200)
     parser.add_argument('--out-dir', type=Path, default=Path('results/heavy_tail'))
     parser.add_argument('--plot-only', action='store_true')
@@ -195,7 +198,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         parser.error('replacement rates must lie in [0, 1]')
     if any(not 0 < value < 1 for value in args.lambdas):
         parser.error('lambda values must lie in (0, 1)')
-    if args.max_seconds <= 0 or args.mip_time_limit <= 0:
+    if args.max_seconds <= 0 or (args.mip_time_limit is not None and args.mip_time_limit <= 0):
         parser.error('runtime limits must be positive')
     return args
 

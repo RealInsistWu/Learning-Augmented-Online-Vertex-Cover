@@ -766,7 +766,6 @@ For each graph, we first compute an exact offline vertex cover $x$.
 In the bipartite graph model, this optimum is obtained by the standard minimum-cut reduction for weighted bipartite vertex cover.
 In the general graph model, it is obtained by solving the 0-1 vertex-cover integer program using scipy.optimize.milp of Python 3.9, backed by the HiGHS optimizer.
 \textcolor{black}{We set the relative MIP gap tolerance to zero, accepting only feasible covers reported as optimal with a relative gap at most $10^{-10}$.}
-We impose no time limit for Figures~\ref{fig:er_general} and~\ref{fig:real_bipartite-general}, and a 600-second safety limit per instance for Figures~\ref{fig:pareto15} and~\ref{fig:pareto25}.
 When an online vertex $v\in V$ arrives, we set $a_v$ to the flipped value of $x_v$, namely $a_v=1-x_v$, with probability $\eta$ as the replacement rate.
 Otherwise, we set $a_v=x_v$.
 The same generation procedure has also been used in~\cite{grigorescu2022learning}.

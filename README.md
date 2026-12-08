@@ -166,8 +166,8 @@ Synthetic curves aggregate 100 trials. Each real-data curve pools 100 trials for
 # Reproduce all matched controls and heavy-tailed experiments.
 python heavy_tail_parallel.py --n 500 --er-ps 0.1,0.2,0.5 \
   --synthetic-trials 100 --real-trials 100 --lambdas 0.25,0.5,0.75 \
-  --seed 42 --mip-time-limit 600 --workers 4 --max-seconds 10800 \
-  --out-dir results/heavy_tail_parallel
+  --seed 42 --workers 4 --max-seconds 10800 \
+  --out-dir results/heavy_tail_parallel_unlimited
 
 # Recreate the figures from the released summaries.
 python heavy_tail_parallel.py --plot-only --out-dir results/heavy_tail_parallel
@@ -181,7 +181,7 @@ The supplementary driver uses POSIX worker alarms and was validated on macOS; th
 
 The raw data include ADVICE, ALG/ADVICE and ADVICE/OPT alongside the original cost and competitive-ratio fields. ADVICE is the full advice-induced feasible cover. The original Blind-Following implementation acts when an arrival reveals edges, and therefore can omit isolated vertices even if their advice bit is 1; the same implementation is used under all three weight distributions.
 
-Bipartite optima use exact integer-capacity cuts. General-graph optima use HiGHS with a zero relative-gap target, one solver thread per worker and a 600-second safety limit. An uncertified solve stops the experiment, preserving completed caches for resumption. No graph or trial is skipped. Instance certificates include the optimal cover, solver status, relative gap, graph/arrival-order hash and weight hash. Configuration, software versions, source-data hashes and code hashes are recorded alongside the results.
+Bipartite optima use exact integer-capacity cuts. General-graph optima use HiGHS with a zero relative-gap target, one solver thread per worker and no per-solve time limit by default. The released runs used a 600-second limit, but every solve completed with zero gap in under 55 seconds, so the limit never took effect. Their original configuration and certificates are retained; the command above writes new runs to a separate directory. An uncertified solve stops the experiment, preserving completed caches for resumption. No graph or trial is skipped. Instance certificates include the optimal cover, solver status, relative gap, graph/arrival-order hash and weight hash. Configuration, software versions, source-data hashes and code hashes are recorded alongside the results.
 
 The water-level constraint is evaluated by its equivalent piecewise-linear root, with the original bisection as a numerical fallback. PDLA compares against the minimum of its pre-sampled thresholds, which is equivalent to testing whether any threshold was crossed. These changes preserve the random draws and selection rules; regression checks reproduce the released uniform costs in all four experiment groups.
 
