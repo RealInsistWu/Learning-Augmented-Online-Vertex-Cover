@@ -1,0 +1,2829 @@
+{
+  "plotting_function": "main.plots; identical to the original uniform-weight figures",
+  "plot_code_sha256": "e8d0b5fbf06494f23d5c4ef9835fe381d8dc153a72c77562ffbf32580ef7e3f3",
+  "baseline_code_sha256": "b21216b5918bbe07c54b686d9ed031097d30a8f8ede26354f1e6512e770c366d",
+  "statistic": "Mean log10(ALG/OPT)",
+  "uncertainty": "One sample standard deviation, with the displayed lower band truncated at zero as in the original figures",
+  "outputs": {
+    "uniform": {
+      "summary_sha256": "ef9694f9b7975dc6b246ef261d78699692037ac0efcc580d128365dd24a563ed",
+      "figures": {
+        "er_bipartite": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.01546472058356622,
+              0.3247591322548906
+            ],
+            [
+              -0.01548558400399016,
+              0.32519726408379335
+            ],
+            [
+              -0.01546213380730975,
+              0.32470480995350476
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "p=0.1",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.2",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.5",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "er_general": {
+          "x_limits": [
+            [
+              0.0,
+              0.3
+            ],
+            [
+              0.0,
+              0.3
+            ],
+            [
+              0.0,
+              0.3
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.015426886557570142,
+              0.32396461770897295
+            ],
+            [
+              -0.015435997928285324,
+              0.32415595649399176
+            ],
+            [
+              -0.015344705086145705,
+              0.3222388068090598
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "p=0.1",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.2",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.5",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "real_bipartite": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.042688431465483116,
+              0.8964570607751453
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "Bipartite graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "real_general": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.044352715178235136,
+              0.9314070187429379
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "General graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "real_models": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.042688431465483116,
+              0.8964570607751453
+            ],
+            [
+              -0.044352715178235136,
+              0.9314070187429379
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "(a) Bipartite graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "(b) General graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "pareto_1.5": {
+      "summary_sha256": "014c40400616d45f60bbde223cc35a0d46c632061b726c78bfda585109a5dc9e",
+      "figures": {
+        "er_bipartite": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.018484470618755005,
+              0.3881738829938551
+            ],
+            [
+              -0.0196868336366544,
+              0.4134235063697424
+            ],
+            [
+              -0.023019694431748873,
+              0.4834135830667263
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "p=0.1",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.2",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.5",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "er_general": {
+          "x_limits": [
+            [
+              0.0,
+              0.3
+            ],
+            [
+              0.0,
+              0.3
+            ],
+            [
+              0.0,
+              0.3
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.018140594987007437,
+              0.38095249472715614
+            ],
+            [
+              -0.01759543989256679,
+              0.36950423774390256
+            ],
+            [
+              -0.019800179358301022,
+              0.41580376652432144
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "p=0.1",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.2",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.5",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "real_bipartite": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.049947890054688804,
+              1.0489056911484647
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "Bipartite graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "real_general": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.05102763580341285,
+              1.07158035187167
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "General graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "real_models": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.049947890054688804,
+              1.0489056911484647
+            ],
+            [
+              -0.05102763580341285,
+              1.07158035187167
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "(a) Bipartite graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "(b) General graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "pareto_2.5": {
+      "summary_sha256": "b58cb1e9674d732a82696d9580e78918c8eddfebe42bfd1b87a6ce46e4c04542",
+      "figures": {
+        "er_bipartite": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.015352202729878809,
+              0.32239625732745497
+            ],
+            [
+              -0.015638335631990685,
+              0.3284050482718044
+            ],
+            [
+              -0.015645171404119796,
+              0.3285485994865157
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "p=0.1",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.2",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.5",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "er_general": {
+          "x_limits": [
+            [
+              0.0,
+              0.3
+            ],
+            [
+              0.0,
+              0.3
+            ],
+            [
+              0.0,
+              0.3
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.015396346591639274,
+              0.32332327842442476
+            ],
+            [
+              -0.015546368646011166,
+              0.3264737415662345
+            ],
+            [
+              -0.01570510965329393,
+              0.3298073027191725
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "p=0.1",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.2",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "p=0.5",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "real_bipartite": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.04185211513243007,
+              0.8788944177810314
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "Bipartite graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "real_general": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.04362805253946678,
+              0.9161891033288023
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "General graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        },
+        "real_models": {
+          "x_limits": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "y_limits": [
+            [
+              -0.04185211513243007,
+              0.8788944177810314
+            ],
+            [
+              -0.04362805253946678,
+              0.9161891033288023
+            ]
+          ],
+          "axis_label": [
+            "LACR"
+          ],
+          "font_family": [
+            "Helvetica"
+          ],
+          "math_fontset": "cm",
+          "panels": [
+            {
+              "title": "(a) Bipartite graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "GreedyAllocation",
+                  "color": "#515151",
+                  "linewidth": 1.9,
+                  "linestyle": "-"
+                },
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            },
+            {
+              "title": "(b) General graph model",
+              "title_fontsize": 31.0,
+              "tick_fontsizes": [
+                28.0
+              ],
+              "spines": {
+                "left": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "right": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "bottom": {
+                  "visible": true,
+                  "linewidth": 1.6
+                },
+                "top": {
+                  "visible": true,
+                  "linewidth": 1.6
+                }
+              },
+              "curves": [
+                {
+                  "method": "Primal-Dual",
+                  "color": "#144d74",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "Blind-Following",
+                  "color": "#703706",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.25)",
+                  "color": "#175417",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.5)",
+                  "color": "#8e191a",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "LA(lambda=0.75)",
+                  "color": "#573d70",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.25)",
+                  "color": "#633d35",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.5)",
+                  "color": "#673658",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                },
+                {
+                  "method": "PDLA(lambda=0.75)",
+                  "color": "#49490d",
+                  "linewidth": 1.9,
+                  "linestyle": "--"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

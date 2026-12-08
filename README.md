@@ -38,9 +38,11 @@ The paper proves optimal tradeoffs for randomized algorithms in the bipartite se
 ```text
 .
 ├── main.py                      # Instances, exact benchmarks, advice, algorithms and plots
-├── heavy_tail.py                # Paired uniform/Pareto weight experiments
+├── heavy_tail.py                # Weight sampling, certificates and the earlier pilot
+├── heavy_tail_parallel.py       # Complete protocol matched to the original uniform experiments
 ├── plot_heavy_tail.py           # Supplementary figure from released summary data
-├── test_heavy_tail.py           # Solver, distribution and protocol checks
+├── test_heavy_tail.py           # Solver, distribution and pilot checks
+├── test_parallel_weights.py     # Exact protocol matching and uniform-result regression checks
 ├── paper/                      # Extended manuscript, LaTeX source and figure dependencies
 ├── requirements.txt             # Versions used to validate this release
 ├── data/oregon1/                 # Nine original Oregon-1 .txt.gz snapshots
@@ -52,7 +54,8 @@ The paper proves optimal tradeoffs for randomized algorithms in the bipartite se
 │   ├── real_bipartite.pdf/png/svg
 │   ├── real_general.pdf/png/svg
 │   ├── real_models.pdf/png/svg   # Combined real-data figure used in the paper
-│   └── heavy_tail/             # Paired experiment data, certificates and supplementary figure
+│   ├── heavy_tail/             # Earlier exploratory experiment
+│   └── heavy_tail_parallel/    # Complete matched synthetic and Oregon-1 experiments
 ├── .gitignore
 └── README.md
 ```
@@ -136,34 +139,53 @@ New runs under `results/smoke/` and `results/paper/` are ignored by Git. Running
 
 ### Heavy-Tailed Vertex Weights
 
-The extended manuscript compares Uniform(0,1) with untruncated Pareto weights of shape $\alpha\in\{1.5,2.5\}$ and scale $(\alpha-1)/(2\alpha)$. All three distributions have population mean $1/2$; the Pareto distributions have survival function $\Pr[W>w]=(s/w)^\alpha$ for $w\geq s$. The shape-1.5 distribution has infinite population variance.
+The completed matched release contains **7,200 weighted instances and 673,200 algorithm records**. Every offline optimum is certified. All 224,400 original uniform costs are unchanged, and the regenerated uniform PNG figures are pixel-identical to the original publication figures.
 
-Each graph model uses 100 independent trials with 500 offline and 500 online vertices, edge probability 0.1, and a random online arrival order. Within each trial, the three distributions share the graph, arrival order, weight quantiles, advice corruption masks and algorithm random seeds. The replacement rates are 0, 0.05, 0.1, 0.25, 0.5, 0.75 and 1. The algorithms and $\lambda\in\{0.25,0.5,0.75\}$ match the main experiments. Equal numerical lambda values are an empirical comparison, rather than a calibration to equal theoretical tradeoffs.
+The extended manuscript repeats **all four groups of the uniform-weight experiments**, changing the vertex-weight distribution to untruncated Pareto weights with shape $\alpha\in\{1.5,2.5\}$ and scale $(\alpha-1)/(2\alpha)$. The uniform and Pareto distributions all have population mean $1/2$. Each Pareto weight uses the same uniform quantile as its control: $W=s_\alpha(1-U)^{-1/\alpha}$.
+
+| Setting | Uniform and each Pareto distribution |
+| --- | --- |
+| Synthetic graphs | 500 offline + 500 online vertices; $p\in\{0.1,0.2,0.5\}$; 100 trials per setting |
+| Real graphs | All nine Oregon-1 snapshots; 100 trials per snapshot under each graph model |
+| Advice corruption | Original replacement-rate grid $0,0.1,\ldots,1$, with the original floating-point values used as RNG keys |
+| Tradeoff parameters | $\lambda\in\{0.25,0.5,0.75\}$ |
+| Paired inputs | Same graph, offline/online partition, arrival order, weight quantiles, advice-flip masks and algorithm random seeds |
+| Algorithms | Same functions and seed keys as `main.add_rows` |
+| Statistic | LACR = mean log10(ALG/OPT); one sample standard deviation |
+| Plotting | `main.plots`, including the original LACR label, axes, ticks, fonts, colors, line styles, legends, shading and export sizes |
+
+| Weight distribution | Synthetic bipartite | Synthetic general | Oregon-1 (both models) |
+| --- | --- | --- | --- |
+| Uniform | [Figure](results/heavy_tail_parallel/uniform/er_bipartite.pdf) | [Figure](results/heavy_tail_parallel/uniform/er_general.pdf) | [Figure](results/heavy_tail_parallel/uniform/real_models.pdf) |
+| Pareto, shape 1.5 | [Figure](results/heavy_tail_parallel/pareto_1.5/er_bipartite.pdf) | [Figure](results/heavy_tail_parallel/pareto_1.5/er_general.pdf) | [Figure](results/heavy_tail_parallel/pareto_1.5/real_models.pdf) |
+| Pareto, shape 2.5 | [Figure](results/heavy_tail_parallel/pareto_2.5/er_bipartite.pdf) | [Figure](results/heavy_tail_parallel/pareto_2.5/er_general.pdf) | [Figure](results/heavy_tail_parallel/pareto_2.5/real_models.pdf) |
+
+Synthetic curves aggregate 100 trials. Each real-data curve pools 100 trials for each of the nine snapshots, giving 900 observations per point, exactly as in the uniform-weight figures. The synthetic general-graph view uses the original displayed range $[0,0.3]$; all CSVs retain the complete replacement-rate range $[0,1]$.
 
 ```bash
-# Regenerate the supplementary figure without rerunning the experiments.
-python heavy_tail.py --plot-only --out-dir results/heavy_tail
+# Reproduce all matched controls and heavy-tailed experiments.
+python heavy_tail_parallel.py --n 500 --er-ps 0.1,0.2,0.5 \
+  --synthetic-trials 100 --real-trials 100 --lambdas 0.25,0.5,0.75 \
+  --seed 42 --mip-time-limit 600 --workers 4 --max-seconds 10800 \
+  --out-dir results/heavy_tail_parallel
 
-# Reproduce the 600-instance experiment (completed instances are cached).
-python heavy_tail.py --n 500 --p 0.1 --trials 100 \
-  --models bipartite,general --replacement-rates 0,.05,.1,.25,.5,.75,1 \
-  --lambdas .25,.5,.75 --seed 42 --mip-time-limit 600 \
-  --max-seconds 7200 --out-dir results/heavy_tail
+# Recreate the figures from the released summaries.
+python heavy_tail_parallel.py --plot-only --out-dir results/heavy_tail_parallel
 
-python -m unittest -v test_heavy_tail.py
+python -m unittest -v test_heavy_tail.py test_parallel_weights.py
 ```
 
-`results/heavy_tail/raw_results.csv` records costs, OPT, ADVICE, ALG/OPT, ALG/ADVICE and ADVICE/OPT. `summary_results.csv` gives means and sample standard deviations of log10(ALG/OPT), with arithmetic and advice-relative summaries. `instances.csv` records the optimal cover, solver status, relative gap, graph/arrival-order and weight hashes, and weight diagnostics for each instance. Configuration, code hashes, software versions and run counts are recorded in the adjacent JSON files. The figure uses one sample standard deviation, rather than a confidence interval.
+`results/heavy_tail_parallel/` contains one subdirectory per weight distribution (`uniform`, `pareto_1.5`, `pareto_2.5`). Each subdirectory supplies `raw_results.csv.gz`, `summary_results.csv`, `instances.csv.gz`, and the same five PDF/PNG/SVG views generated by the original plotting function. Python and Pandas read the compressed CSVs directly. The original uniform algorithm costs are reused verbatim from `results/raw_results.csv`; every uniform offline optimum and advice/RNG sequence is independently reconstructed and checked against that release. The Pareto runs call `main.add_rows` with the corresponding paired inputs.
 
-Bipartite OPT uses a minimum cut with exact integer capacities obtained from the binary-rational representation of the input weights. This avoids floating residual arcs that can otherwise produce an incorrect cut partition. General-graph OPT uses HiGHS with a zero relative-gap target and a 600-second safety limit per instance. An uncertified solve stops the run; instances are never skipped. Cached instances are reused only with matching code and configuration hashes. The supplementary Blind-Following cost is exactly ADVICE, including any isolated vertex recommended by advice bit 1.
+The supplementary driver uses POSIX worker alarms and was validated on macOS; the exact software versions are recorded in `environment.json`.
 
-The initial 60-second solver limit was increased to 600 seconds after one instance timed out without an optimality certificate. The 593 already-certified instances were retained, and all seven remaining instances were kept. `initial_config.json` and `configuration_amendment.json` record this resource-only change; graphs, weights, advice and online algorithms were unchanged.
+The raw data include ADVICE, ALG/ADVICE and ADVICE/OPT alongside the original cost and competitive-ratio fields. ADVICE is the full advice-induced feasible cover. The original Blind-Following implementation acts when an arrival reveals edges, and therefore can omit isolated vertices even if their advice bit is 1; the same implementation is used under all three weight distributions.
 
-The original released experiment CSV files and figures are retained separately. All 1,200 original bipartite offline optima were independently recomputed with exact integer-capacity cuts and matched the released values (`existing_optima_audit.json`). The additional results use the corrected minimum-cut implementation; the online algorithms are unchanged. The supplementary PDF and SVG retain editable text and embedded fonts.
+Bipartite optima use exact integer-capacity cuts. General-graph optima use HiGHS with a zero relative-gap target, one solver thread per worker and a 600-second safety limit. An uncertified solve stops the experiment, preserving completed caches for resumption. No graph or trial is skipped. Instance certificates include the optimal cover, solver status, relative gap, graph/arrival-order hash and weight hash. Configuration, software versions, source-data hashes and code hashes are recorded alongside the results.
 
-The completed run contains 600 certified instances and 35,700 algorithm records. On both Pareto distributions, LA-B and LA-G have lower mean LACR than PDLA at each tested lambda and replacement rate. This does not imply uniform superiority over all baselines: Blind-Following is optimal at replacement rate zero, and Primal-Dual can outperform LA-G at high replacement rates.
+The water-level constraint is evaluated by its equivalent piecewise-linear root, with the original bisection as a numerical fallback. PDLA compares against the minimum of its pre-sampled thresholds, which is equivalent to testing whether any threshold was crossed. These changes preserve the random draws and selection rules; regression checks reproduce the released uniform costs in all four experiment groups.
 
-![Paired uniform and heavy-tailed weight experiments](results/heavy_tail/heavy_tail.png)
+The earlier 600-instance exploratory experiment remains in `results/heavy_tail/` for provenance. The manuscript now uses the complete matched protocol in `results/heavy_tail_parallel/`.
 
 ### Dataset Source
 

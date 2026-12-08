@@ -14,7 +14,7 @@ import pandas as pd
 import main as baseline
 
 
-def make_plots(folder):
+def make_pilot_plots(folder):
     folder = Path(folder)
     summary = pd.read_csv(folder/'summary_results.csv')
     config = json.loads((folder/'config.json').read_text())
@@ -84,8 +84,54 @@ def make_plots(folder):
     (folder/'figure_metadata.json').write_text(json.dumps(metadata, indent=2)+'\n')
 
 
+def make_plots(folder):
+    """Use the original experiment's plotting function for every distribution."""
+    folder = Path(folder)
+    config = json.loads((folder/'config.json').read_text())
+    if config.get('protocol') != 'published-uniform-paired-weights-v2':
+        return make_pilot_plots(folder)
+    outputs = {}
+    original_save = baseline.save_figure
+    current = {}
+    def save_with_metadata(figure, output, stem, bbox_inches=None):
+        current[stem] = {'x_limits':[list(axis.get_xlim()) for axis in figure.axes],
+                         'y_limits':[list(axis.get_ylim()) for axis in figure.axes],
+                         'axis_label':[text.get_text() for text in figure.findobj(match=baseline.Text)
+                                       if text.get_text() == 'LACR'],
+                         'font_family':list(plt.rcParams['font.family']),
+                         'math_fontset':plt.rcParams['mathtext.fontset'],
+                         'panels':[{'title':axis.get_title(),
+                             'title_fontsize':axis.title.get_fontsize(),
+                             'tick_fontsizes':sorted(set(text.get_fontsize() for text in
+                                 axis.get_xticklabels()+axis.get_yticklabels())),
+                             'spines':{name:{'visible':spine.get_visible(),'linewidth':spine.get_linewidth()}
+                                       for name,spine in axis.spines.items()},
+                             'curves':[{'method':line.get_label(),'color':line.get_color(),
+                                        'linewidth':line.get_linewidth(),'linestyle':line.get_linestyle()}
+                                       for line in axis.lines]} for axis in figure.axes]}
+        return original_save(figure, output, stem, bbox_inches)
+    baseline.save_figure = save_with_metadata
+    try:
+        for distribution in config['distributions']:
+            current = {}
+            path = folder/distribution
+            summary = pd.read_csv(path/'summary_results.csv')
+            baseline.plots(summary, path)
+            outputs[distribution] = {'summary_sha256':hashlib.sha256((path/'summary_results.csv').read_bytes()).hexdigest(),
+                                     'figures':current}
+    finally:
+        baseline.save_figure = original_save
+    (folder/'figure_metadata.json').write_text(json.dumps({
+        'plotting_function':'main.plots; identical to the original uniform-weight figures',
+        'plot_code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'baseline_code_sha256':hashlib.sha256(Path(baseline.__file__).read_bytes()).hexdigest(),
+        'statistic':'Mean log10(ALG/OPT)',
+        'uncertainty':'One sample standard deviation, with the displayed lower band truncated at zero as in the original figures',
+        'outputs':outputs},indent=2))
+
+
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out-dir', type=Path, default=Path('results/heavy_tail'))
+    parser.add_argument('--out-dir', type=Path, default=Path('results/heavy_tail_parallel'))
     make_plots(parser.parse_args().out_dir)

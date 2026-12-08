@@ -17,6 +17,7 @@ import platform
 from pathlib import Path
 import signal
 import time
+import warnings
 from typing import Optional, Sequence
 
 import networkx
@@ -78,10 +79,15 @@ def certified_optimum(inst: baseline.Instance, model: str,
             row = np.repeat(np.arange(m), 2)
             col = np.fromiter((z for edge in inst.edges for z in edge), dtype=int, count=2*m)
             matrix = coo_matrix((np.ones(2*m), (row, col)), shape=(m, inst.n)).tocsr()
-            solution = milp(c=inst.w.astype(float), integrality=np.ones(inst.n),
-                            bounds=Bounds(np.zeros(inst.n), np.ones(inst.n)),
-                            constraints=LinearConstraint(matrix, np.ones(m), np.full(m, np.inf)),
-                            options={'mip_rel_gap': 0.0, 'time_limit': time_limit})
+            with warnings.catch_warnings():
+                # SciPy forwards this backend option to HiGHS. One solver
+                # thread per process prevents oversubscription in paired runs.
+                warnings.filterwarnings('ignore', message='Unrecognized options detected.*threads')
+                solution = milp(c=inst.w.astype(float), integrality=np.ones(inst.n),
+                                bounds=Bounds(np.zeros(inst.n), np.ones(inst.n)),
+                                constraints=LinearConstraint(matrix, np.ones(m), np.full(m, np.inf)),
+                                options={'mip_rel_gap': 0.0, 'time_limit': time_limit,
+                                         'threads': 1})
             gap = getattr(solution, 'mip_gap', None)
             if not solution.success or solution.x is None or gap is None or gap > 1e-10:
                 raise RuntimeError('Offline optimum not certified; no instance is discarded: '

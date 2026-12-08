@@ -768,7 +768,7 @@ The same generation procedure has also been used in~\cite{grigorescu2022learning
 
 \paragraph{Benchmarked Algorithms.}
 For the general graph model, we consider three baselines: the \textit{Blind-Following} algorithm, the well-known 2-competitive \textit{Primal-Dual} algorithm~\cite{buchbinder2009online}, and \textit{PDLA}~\cite{bamas2020primal}.
-The Blind-Following algorithm follows the advice-induced vertex cover which is given by~(\ref{eq:adv-cover}).
+The Blind-Following algorithm selects the advised endpoint(s) for each newly revealed edge.
 {\color{black}
 PDLA treats edges as elements and weighted vertices as sets, receiving the full advice-induced cover~(\ref{eq:adv-cover}) in advance.
 We round using $K=\lceil4\ln(\max\{2,|E|\})\rceil$ independent uniform thresholds per vertex and select the cheaper endpoint of any uncovered edge.
@@ -779,12 +779,11 @@ In addition, we consider three values of $\lambda$, namely $0.25$, $0.5$, and $0
 
 \paragraph{Results.}
 The logarithmic average competitive ratio (LACR) is defined as the average, over all trials, of the base-10 logarithm of the online algorithm’s total cost divided by the optimal offline cost.
-Since the instances are random, we plot the average over 100 trials for each setting of $\lambda$, with the shaded regions showing 1 standard deviation.
+We average over 100 trials per synthetic setting and pool 100 trials for each of the nine Oregon-1 snapshots, with the shaded regions showing 1 standard deviation.
 Figures~\ref{fig:er_bipartite} and~\ref{fig:er_general} report the LACR of the algorithms on synthetic ER graphs under the bipartite and general graph models respectively, for $p\in\{0.1,0.2,0.5\}$.
 Figure~\ref{fig:real_bipartite-general} reports the corresponding results on the real-world graphs.
 
-The experimental results show that, at low replacement rates, LA-B and LA-G achieve lower empirical competitive ratios than the baselines.
-Their performance degrades smoothly as the replacement rate increases and remains comparable to that of the advice-free baselines at high replacement rates.
+The uniform-weight experiments show that LA-B and LA-G benefit from accurate advice and remain comparable to the advice-free baselines at high replacement rates.
 For each fixed value of $\lambda$ and each replacement rate, our algorithms also outperform \textcolor{black}{the PDLA baseline}.
 
 \section{Conclusion}\label{conclusion}
@@ -800,36 +799,39 @@ This work was supported by the Natural Science Foundation of China under Grant 6
 
 \bibliography{aaai2027}
 
-\clearpage
+\onecolumn
 \appendix
 \setcounter{secnumdepth}{1}
-\twocolumn[{
 \section{Experiments with Heavy-Tailed Vertex Weights}\label{sec:heavy-tail}
+We repeat Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general} with weights $w=s_\alpha(1-z)^{-1/\alpha}$, where $z$ is the original uniform weight, $\alpha\in\{1.5,2.5\}$, and $s_\alpha=(\alpha-1)/(2\alpha)$.
+Both Pareto distributions have mean $1/2$ and are not truncated.
+The graphs, partitions, arrival orders, advice-flip masks, algorithms, tradeoff parameters, and replacement rates are unchanged.
+We run 100 trials per synthetic setting and per Oregon-1 snapshot, pooling 900 observations per real-data point.
+All offline optima are certified; HiGHS uses a zero relative-gap tolerance and a 600-second safety limit.
+
+\noindent\begin{minipage}{\textwidth}
 \centering
-\includegraphics[width=\textwidth]{figures/heavy_tail.pdf}
-\captionsetup{hypcap=false}
-\captionof{figure}{Mean $\log_{10}(\ALG/\OPT)$ under uniform and Pareto vertex weights, over 100 trials per setting. Shaded regions show one sample standard deviation. The top and bottom rows correspond to the bipartite and general graph models, respectively, with $n=1000$ and $p=0.1$.}
-\label{fig:heavy-tail}
-\vspace{1em}
-}]
+\includegraphics[width=\textwidth]{figures/pareto15_er_bipartite.pdf}\par
+\includegraphics[width=\textwidth]{figures/pareto15_er_general.pdf}\par
+\includegraphics[width=0.89\textwidth]{figures/pareto15_real_models.pdf}\par
+\captionsetup{hypcap=false,skip=3pt}
+\captionof{figure}{Pareto weights with $\alpha=1.5$. From top to bottom: synthetic bipartite graphs, synthetic general graphs, and Oregon-1 graphs. The layouts and plotting conventions follow Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general}, respectively.}
+\label{fig:pareto15}
+\end{minipage}
 
-We further evaluate the algorithms on ER graphs with $n=1000$ and $p=0.1$ under both graph models.
-In addition to the uniform distribution on $[0,1]$, we sample vertex weights from Pareto distributions with shape $\alpha\in\{1.5,2.5\}$ and scale $s_\alpha=(\alpha-1)/(2\alpha)$, where $\Pr(W>w)=(s_\alpha/w)^\alpha$ for $w\geq s_\alpha$.
-All three distributions have mean $1/2$, while the Pareto distribution with $\alpha=1.5$ has infinite variance.
-We do not truncate the sampled weights.
-
-For each graph model, we run 100 independent trials.
-Within each trial, the three weight distributions share the graph, arrival order, weight quantiles, advice-flip masks, and algorithm random seeds.
-We use the same algorithms and values of $\lambda$ as in the main experiments, with replacement rates $\eta\in\{0,0.05,0.1,0.25,0.5,0.75,1\}$.
 \newpage
+Figures~\ref{fig:pareto15} and~\ref{fig:pareto25} show that LA-B and LA-G achieve lower mean LACR than PDLA at each tested value of $\lambda$ and replacement rate under both Pareto distributions.
+On Oregon-1 with $\lambda=0.5$ and $\eta=0.5$, their geometric-mean competitive ratios are $1.31$ and $1.41$ for $\alpha=1.5$, and $1.28$ and $1.44$ for $\alpha=2.5$, compared with $1.29$ and $1.44$ under uniform weights.
+Primal-Dual can still perform better at high replacement rates.
 
-Bipartite optima are computed by minimum cuts with exact integer capacities representing the sampled weights.
-For general graphs, we use HiGHS with a zero relative-gap tolerance and a 600-second safety limit per instance.
-All 300 general-graph instances are reported as optimal with relative gaps at most $10^{-10}$; no instance is discarded.
-The additional experiments use Python 3.9 and SciPy 1.13.1 on macOS.
-
-Figure~\ref{fig:heavy-tail} shows that, under both Pareto distributions, LA-B and LA-G achieve lower mean LACR than PDLA at each tested value of $\lambda$ and replacement rate.
-For $\alpha=1.5$, $\lambda=0.5$, and $\eta=0.5$, their geometric-mean competitive ratios are $1.44$ and $1.87$, respectively, compared with $1.38$ and $1.98$ under uniform weights.
-The comparison with other baselines depends on the setting: Blind-Following is optimal at $\eta=0$, while Primal-Dual can perform better at high replacement rates.
+\noindent\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/pareto25_er_bipartite.pdf}\par
+\includegraphics[width=\textwidth]{figures/pareto25_er_general.pdf}\par
+\includegraphics[width=0.89\textwidth]{figures/pareto25_real_models.pdf}\par
+\captionsetup{hypcap=false,skip=3pt}
+\captionof{figure}{Pareto weights with $\alpha=2.5$. From top to bottom: synthetic bipartite graphs, synthetic general graphs, and Oregon-1 graphs. The layouts and plotting conventions follow Figures~\ref{fig:er_bipartite}--\ref{fig:real_bipartite-general}, respectively.}
+\label{fig:pareto25}
+\end{minipage}
 
 \end{document}

@@ -1,0 +1,63 @@
+{
+  "n": 500,
+  "er_ps": [
+    0.1,
+    0.2,
+    0.5
+  ],
+  "synthetic_trials": 100,
+  "real_trials": 100,
+  "replacement_rates": [
+    0.0,
+    0.1,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.5,
+    0.6000000000000001,
+    0.7000000000000001,
+    0.8,
+    0.9,
+    1
+  ],
+  "lambdas": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "seed": 42,
+  "snapshots": [
+    "oregon1_010331.txt.gz",
+    "oregon1_010407.txt.gz",
+    "oregon1_010414.txt.gz",
+    "oregon1_010421.txt.gz",
+    "oregon1_010428.txt.gz",
+    "oregon1_010505.txt.gz",
+    "oregon1_010512.txt.gz",
+    "oregon1_010519.txt.gz",
+    "oregon1_010526.txt.gz"
+  ],
+  "mip_time_limit": 600.0,
+  "protocol": "published-uniform-paired-weights-v2",
+  "distributions": [
+    "uniform",
+    "pareto_1.5",
+    "pareto_2.5"
+  ],
+  "source_csv_sha256": "737286d39d6d4ba7255b73786236494600c78185d395c7f37aa1f87deb2b1f3f",
+  "baseline_code_sha256": "b21216b5918bbe07c54b686d9ed031097d30a8f8ede26354f1e6512e770c366d",
+  "weight_helpers_sha256": "4a25cd825b62007c86ba9bbd49c8aa239296e79e4e353c2ca6f03eea3bbefc29",
+  "experiment_code_sha256": "8d025d3d409c948280246ee827b51f7e71a15004d15900fe8733c7a860f86eea",
+  "snapshot_sha256": {
+    "oregon1_010331.txt.gz": "6e43679e9b39eb72a058872c7c30c5b5bf5aac21879c202980c729b317111b25",
+    "oregon1_010407.txt.gz": "01624c934e2679e654eb405baae3484d0983e7502a2505bca9005d9f13851f06",
+    "oregon1_010414.txt.gz": "a868a0f3d9d4fb77c26729e624232a74f8cec2482610770796e5f5bb6e9aed53",
+    "oregon1_010421.txt.gz": "de2eb7e1381f44a95dc3c383d7321b748f0e0dd8e6352544fbcc2971a240ffde",
+    "oregon1_010428.txt.gz": "f5e67636999a447b5710741cbcba32a555ba964693019276cbfa48b80509aa33",
+    "oregon1_010505.txt.gz": "83146e4f9e63fe09faf3e5c3adb0ba0bc30fda003a0ee302d411f80df9597da2",
+    "oregon1_010512.txt.gz": "388fb048860389a5e7d29b63ba2935da8427a657778fa631e2735370e42496d1",
+    "oregon1_010519.txt.gz": "483fe80f7b85dd27a705875586769bab8d523cdda1421b38f424e150874e5043",
+    "oregon1_010526.txt.gz": "bc977801fa52a822f2e72d79cbb550c0ddade08540b46b3d29b898b30ee55fe0"
+  },
+  "config_sha256": "acbc2762d8f78c5899ee717da50b85592aaddd0871efed767c9b09e13fc7d91e"
+}

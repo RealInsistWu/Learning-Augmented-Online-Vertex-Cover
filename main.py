@@ -70,7 +70,7 @@ logging.getLogger("fontTools.ttLib.tables._h_e_a_d").addFilter(
 Vertex = int
 Edge = Tuple[int, int]
 
-# Replacement-rate values used to evaluate the curves: 0.00, 0.01, ..., 1.00.
+# Replacement-rate values used to evaluate the curves: 0.0, 0.1, ..., 1.0.
 DEFAULT_REPLACEMENT_RATES = np.arange(0, 1, 0.1).tolist()
 DEFAULT_REPLACEMENT_RATES.append(1)
 # Major tick labels displayed on the horizontal axis.
@@ -319,6 +319,27 @@ def feasible_level(ns: Sequence[int], y0: np.ndarray, w: np.ndarray, wv: float, 
 
     if lhs_minus_rhs(1.0) <= 1e-12:
         return 1.0
+    # Between consecutive existing water levels the constraint is linear.
+    # Solve on that interval instead of repeating 60 full vector evaluations.
+    levels = y0[a]
+    order = np.argsort(levels, kind="stable")
+    ordered_levels, ordered_weights = levels[order], ww[order]
+    slopes = np.cumsum(ordered_weights) - wv
+    moments = np.cumsum(ordered_weights * ordered_levels)
+    right = np.append(ordered_levels[1:], 1.0)
+    candidates = np.full(len(a), np.inf)
+    positive = slopes > 0
+    candidates[positive] = (moments[positive] + wv*c + 1e-12) / slopes[positive]
+    valid = np.flatnonzero(positive & (candidates >= ordered_levels) & (candidates <= right))
+    if len(valid):
+        level = float(candidates[valid[0]])
+        # Round downward at a floating-point boundary, retaining the same
+        # feasibility tolerance as the bisection implementation below.
+        for _ in range(4):
+            if lhs_minus_rhs(level) <= 1e-12:
+                return level
+            level = float(np.nextafter(level, 0.0))
+    # Ill-conditioned cancellation is rare; keep the original bounded search.
     lo, hi = 0.0, 1.0
     for _ in range(60):
         mid = (lo + hi) / 2
@@ -466,12 +487,12 @@ def set_cover_pdla(inst: Instance, advice: Mapping[int, int], lam: float, r: np.
     # in the unweighted exposition and gives a low uncovered-edge probability.
     universe_size = max(2, len(inst.edges))
     rounding_trials = max(1, int(math.ceil(4.0 * math.log(universe_size))))
-    thresholds = r.random((rounding_trials, inst.n))
+    thresholds = r.random((rounding_trials, inst.n)).min(axis=0)
 
     def online_round(candidates: Sequence[int]) -> None:
         """Irrevocably select any candidate whose fractional value crossed a threshold."""
         for z in candidates:
-            if not chosen[z] and np.any(thresholds[:, z] <= x[z] + eps):
+            if not chosen[z] and thresholds[z] <= x[z] + eps:
                 chosen[z] = True
 
     for v in inst.order:

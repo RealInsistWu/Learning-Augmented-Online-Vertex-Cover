@@ -1,0 +1,47 @@
+{
+  "by_distribution": {
+    "uniform": {
+      "instances": 2400,
+      "algorithm_records": 224400,
+      "summary_rows": 748,
+      "summary_counts": [
+        100,
+        900
+      ],
+      "raw_csv_gz_sha256": "3a496fa20648ee120e3597d7b88a0c462cba059fc5169524d7a6115ec8820609"
+    },
+    "pareto_1.5": {
+      "instances": 2400,
+      "algorithm_records": 224400,
+      "summary_rows": 748,
+      "summary_counts": [
+        100,
+        900
+      ],
+      "raw_csv_gz_sha256": "2ad4d10c5b0e280c56e6409a2e2126b479abe7a4e8ce3ab9bfc25a11a69aa1bd"
+    },
+    "pareto_2.5": {
+      "instances": 2400,
+      "algorithm_records": 224400,
+      "summary_rows": 748,
+      "summary_counts": [
+        100,
+        900
+      ],
+      "raw_csv_gz_sha256": "f067c31b7c4cf7485e9fc3899eebe755aaef38f4f49b53ecc90eed017d24ccc2"
+    }
+  },
+  "instances": 7200,
+  "algorithm_records": 673200,
+  "elapsed_seconds": 3316.4732985,
+  "instances_discarded": 0,
+  "all_optima_certified": true,
+  "config_sha256": "acbc2762d8f78c5899ee717da50b85592aaddd0871efed767c9b09e13fc7d91e",
+  "verification": {
+    "original_uniform_max_cost_difference": 0.0,
+    "original_uniform_figures_pixel_identical": true,
+    "all_graphs_partitions_arrivals_matched": true,
+    "native_style_parameters_identical": true,
+    "tests_passed": 12
+  }
+}

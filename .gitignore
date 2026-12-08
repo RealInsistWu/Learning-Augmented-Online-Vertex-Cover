@@ -10,6 +10,8 @@ venv/
 results/*/
 !results/heavy_tail/
 results/heavy_tail/cache/
+!results/heavy_tail_parallel/
+results/heavy_tail_parallel/cache/
 paper/*.aux
 paper/*.log
 paper/*.out
